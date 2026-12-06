@@ -1,5 +1,9 @@
 # Claude-Eml-Toolkit — working notes
 
+Plugin name `email-toolkit` (renamed from `eml-toolkit` 2026-12-06). Two halves: `.eml`
+processing (`scripts/eml_toolkit/`, notes below) and outbound batching (`scripts/emailbatcher.py`,
+`batch-*` and `release-batch` skills; see the last section).
+
 ## Before changing text direction behaviour
 
 Read `docs/bidi-constraint.md` first. Two things there will otherwise cost you
@@ -42,3 +46,21 @@ tests/fixtures/thread/         5-message mixed Hebrew/English chain, 2 with a
   `docs/prior-art.md`.
 - No remote image fetching during render — a tracking pixel would phone home to
   the sender at build time. Remote `<img>` is replaced with a placeholder.
+
+## Outbound batching (folded from EmailBatcher, 2026-12-06)
+
+Read `docs/batching-design.md` before changing behaviour.
+
+- All batching logic lives in `scripts/emailbatcher.py` (stdlib only, JSON out). Skills only
+  tell the agent which subcommand to run. Keep it that way.
+- When you change that script, bump `VERSION` in it and `version` in `.claude-plugin/plugin.json`
+  together. Existing deployments carry their own copy in `bin/`, so `batch-setup-server` documents
+  the upgrade.
+- `PLUGIN = "email-batcher"` in the script names the user-data directory. It is deliberately
+  unchanged by the rename so existing workstation configs keep working.
+- Test with the `file` transport in a temp dir: init, add-user, add-recipient, queue, status,
+  preview, tick, release. For the multi-user path, use a bare repo as the remote.
+- Keep it generic: no personal hosts, addresses or infra in skills or docs.
+- The v0.2 Cloudflare Worker is not here; it lives in `danielrosehill/EmailBatcher` (`worker/`).
+- Skill `description` frontmatter must be 140 characters or fewer.
+
