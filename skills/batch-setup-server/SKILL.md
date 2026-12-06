@@ -12,7 +12,7 @@ The server holds a clone of the deployment repo and runs `tick` every few minute
 All work goes through `emailbatcher.py` (stdlib Python, JSON on stdout). Call it as `$EB` below:
 
 - Once a deployment exists, use the copy inside it: `python3 <deployment>/bin/emailbatcher.py`.
-- Before that (setup), use `${CLAUDE_PLUGIN_ROOT}/scripts/emailbatcher.py`, or fetch `https://raw.githubusercontent.com/danielrosehill/Claude-Eml-Toolkit/main/scripts/emailbatcher.py` if the plugin is not installed locally.
+- Before that (setup), use `${CLAUDE_PLUGIN_ROOT}/scripts/emailbatcher.py`, or fetch `https://raw.githubusercontent.com/danielrosehill/Claude-Eml-Toolkit/master/scripts/emailbatcher.py` if the plugin is not installed locally.
 
 The workstation client config (deployment path + who this user is) lives at
 `${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/email-batcher/config.json`.
